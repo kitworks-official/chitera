@@ -20,7 +20,7 @@ Chitera — музыкальное приложение для Android, созд
 * 📚 Локальная библиотека
 * 🎵 Локальные плейлисты
 * ❤️ Избранное
-* 🌊 «Мой микс»
+* 🌊 «Волна по треку»
 * 📝 Тексты песен и синхронизация
 * 🔀 Перемешивание и повтор
 * 🌐 Поддержка HTTP и SOCKS5 прокси
@@ -75,7 +75,7 @@ Chitera is an Android music client focused on simple music playback, offline lis
 * 📚 Local library
 * 🎵 Local playlists
 * ❤️ Favorites
-* 🌊 "My Mix"
+* 🌊 "Track Wave"
 * 📝 Lyrics with synchronization
 * 🔀 Shuffle and repeat
 * 🌐 HTTP and SOCKS5 proxy support
@@ -130,7 +130,7 @@ Chitera ist ein Android-Musikclient mit Fokus auf einfache Wiedergabe, Offline-M
 * 📚 Lokale Mediathek
 * 🎵 Lokale Playlists
 * ❤️ Favoriten
-* 🌊 „Mein Mix“
+* 🌊 „Track Welle“
 * 📝 Songtexte mit Synchronisierung
 * 🔀 Zufallswiedergabe und Wiederholung
 * 🌐 Unterstützung für HTTP- und SOCKS5-Proxys
