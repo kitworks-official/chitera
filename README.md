@@ -1,170 +1,100 @@
 # Chitera
 
-**Chitera** — Android-клиент для музыки с поиском, воспроизведением, офлайн-загрузками, плейлистами, текстами песен и поддержкой прокси.
+Chitera — это кроссплатформенный клиент YouTube Music с открытым интерфейсом, локальной библиотекой и встроенными механизмами обхода сетевых ограничений.
 
-> 🎵 Музыка без лишнего.
+> **Исходный код не публикуется.** Данный репозиторий предназначен исключительно для распространения готовых сборок (Releases).
 
 ---
 
-# 🇷🇺 Русский
+## 🇷🇺 Русский
 
-## О приложении
+### О проекте
+Chitera — это неофициальный клиент YouTube Music. Изначально проект создавался как альтернатива стандартному веб-интерфейсу с поддержкой локального офлайн-режима и встроенным обходом блокировок (DPI) для пользователей из РФ.
 
-Chitera — музыкальное приложение для Android, созданное как простой и удобный клиент для прослушивания музыки.
+Текущая версия (Chitera 2.0) представляет собой полностью переписанное с нуля приложение с единой кодовой базой для Windows, Linux и Android.
+
+### Техническая архитектура (Chitera 2.0)
+Проект построен на базе современного стека и использует гибридную архитектуру:
+*   **UI/UX:** React 19, TypeScript, Framer Motion, Solar Icons. Интерфейс спроектирован с учётом гайдлайнов Material 3 Expressive и адаптируется под мобильные и десктопные экраны.
+*   **Ядро (Core):** Rust, Tauri 2.
+*   **Взаимодействие с API:** Встроенный клиент InnerTube для работы с каталогом YouTube Music.
+*   **Обход блокировок (DPI Bypass):** Интеграция оригинального C-движка ByeDPI (через FFI). Приложение автоматически подбирает рабочую стратегию обхода под конкретного провайдера.
+*   **Воспроизведение:** 
+    *   *Десктоп:* Rust Playback Core (Rodio/Symphonia).
+    *   *Android:* ExoPlayer/Media3 с поддержкой уведомлений и фонового воспроизведения.
+*   **Данные:** Локальная база данных SQLite для кэша, истории, плейлистов и офлайн-треков.
 
 ### Возможности
+*   Поиск, воспроизведение и полноценная навигация по каталогу.
+*   Скачивание треков для офлайн-прослушивания (с поддержкой параллельной загрузки).
+*   Синхронизированные тексты песен (word-by-word).
+*   Поддержка кастомных HTTP и SOCKS5 прокси.
+*   Интеграция с системными медиа-плеерами (SMTC на Windows, MPRIS на Linux).
+*   Локализация: Русский, Английский, Немецкий.
 
-* 🔎 Поиск музыки
-* ▶️ Воспроизведение треков
-* 📥 Загрузка треков для офлайн-прослушивания
-* 📚 Локальная библиотека
-* 🎵 Локальные плейлисты
-* ❤️ Избранное
-* 🌊 «Волна по треку»
-* 📝 Тексты песен и синхронизация
-* 🔀 Перемешивание и повтор
-* 🌐 Поддержка HTTP и SOCKS5 прокси
-* 🔔 Управление воспроизведением из системного уведомления
-* 🌍 Русский, English и Deutsch
+### Скачать
+Последние версии APK и установщиков для ПК доступны в разделе **[Releases](../../releases)**.
 
-## Скачать
-
-Исходный код Chitera **не публикуется в этом репозитории**.
-
-Репозиторий предназначен для публикации готовых релизов приложения и APK.
-
-Последние версии находятся в разделе **[Releases](../../releases)**.
-
-## Сайт
-
-Сайт проекта:
-
-**https://chitera.neocities.org/**
-
-## Telegram
-
-Новости проекта, обновления Chitera и Novar:
-
-**https://t.me/official_xero**
-
-## Статус
-
-Chitera находится в активной разработке.
-
-Новые функции, исправления и улучшения публикуются в следующих релизах.
-
-## Важно
-
-Chitera является сторонним клиентом и не является официальным приложением сервисов, с которыми оно может взаимодействовать.
-
-Доступность отдельных функций зависит от состояния используемых сетевых сервисов и настроек сети пользователя.
+*   **Сайт проекта:** https://chitera.neocities.org/
+*   **Telegram (Новости и поддержка):** https://t.me/official_xero
 
 ---
 
-# 🇬🇧 English
+## 🇬🇧 English
 
-## About
+### About
+Chitera is an unofficial YouTube Music client for Windows, Linux, and Android. It focuses on providing a native-feeling UI, offline playback, and built-in DPI bypass capabilities to ensure unrestricted access to music.
 
-Chitera is an Android music client focused on simple music playback, offline listening, playlists, lyrics and proxy support.
+Chitera 2.0 is a complete rewrite utilizing a modern cross-platform architecture.
+
+### Architecture Overview (Chitera 2.0)
+*   **Frontend:** React 19, TypeScript, Framer Motion (Material 3 Expressive design).
+*   **Backend:** Rust, Tauri 2.
+*   **Networking:** InnerTube API integration.
+*   **DPI Bypass:** Native C-engine (ByeDPI) integrated via FFI for automated strategy selection.
+*   **Playback:** Rust Playback Core on Desktop (Rodio/Symphonia) and ExoPlayer/Media3 on Android.
+*   **Storage:** SQLite for local library and offline caching.
 
 ### Features
+*   Music search and playback.
+*   Offline downloads (parallel chunked downloading).
+*   Word-by-word synced lyrics.
+*   Custom HTTP and SOCKS5 proxy support.
+*   System media controls integration.
+*   Localization: English, Russian, German.
 
-* 🔎 Music search
-* ▶️ Music playback
-* 📥 Download tracks for offline listening
-* 📚 Local library
-* 🎵 Local playlists
-* ❤️ Favorites
-* 🌊 "Track Wave"
-* 📝 Lyrics with synchronization
-* 🔀 Shuffle and repeat
-* 🌐 HTTP and SOCKS5 proxy support
-* 🔔 System playback notification controls
-* 🌍 Russian, English and German languages
-
-## Download
-
-The Chitera **source code is not published in this repository**.
-
-This repository is used to publish official application releases and APK files.
-
-The latest versions are available in **[Releases](../../releases)**.
-
-## Website
-
-Project website:
-
-**https://chitera.neocities.org/**
-
-## Telegram
-
-Project news and updates for Chitera and Novar:
-
-**https://t.me/official_xero**
-
-## Status
-
-Chitera is currently under active development.
-
-New features, fixes and improvements are released in future versions.
-
-## Important
-
-Chitera is a third-party client and is not an official application of any service it may interact with.
-
-The availability of individual features depends on the availability of the network services used by the application and the user's network configuration.
+### Download
+The latest builds are available in the **[Releases](../../releases)** section.
 
 ---
 
-# 🇩🇪 Deutsch
+## 🇩🇪 Deutsch
 
-## Über die App
+### Über das Projekt
+Chitera ist ein Inoffizieller YouTube Music Client für Windows, Linux und Android. Der Fokus liegt auf einer nativen Benutzeroberfläche, Offline-Wiedergabe und integrierten Mechanismen zur Umgehung von Netzwerksperren (DPI).
 
-Chitera ist ein Android-Musikclient mit Fokus auf einfache Wiedergabe, Offline-Musik, Playlists, Songtexte und Proxy-Unterstützung.
+Chitera 2.0 ist eine komplette Neuentwicklung mit einer modernen Cross-Platform-Architektur.
+
+### Architektur (Chitera 2.0)
+*   **Frontend:** React 19, TypeScript, Framer Motion (Material 3 Expressive).
+*   **Backend:** Rust, Tauri 2.
+*   **Netzwerk:** InnerTube-API-Integration.
+*   **DPI-Bypass:** Native C-Engine (ByeDPI) über FFI integriert.
+*   **Wiedergabe:** Rust Playback Core (Desktop) und ExoPlayer/Media3 (Android).
+*   **Datenbank:** SQLite für lokale Mediathek und Offline-Cache.
 
 ### Funktionen
+*   Musiksuche und -wiedergabe.
+*   Offline-Downloads.
+*   Synchronisierte Songtexte.
+*   Unterstützung für HTTP- und SOCKS5-Proxys.
+*   System-Mediensteuerung.
+*   Sprachen: Deutsch, Englisch, Russisch.
 
-* 🔎 Musiksuche
-* ▶️ Musikwiedergabe
-* 📥 Titel für die Offline-Wiedergabe herunterladen
-* 📚 Lokale Mediathek
-* 🎵 Lokale Playlists
-* ❤️ Favoriten
-* 🌊 „Track Welle“
-* 📝 Songtexte mit Synchronisierung
-* 🔀 Zufallswiedergabe und Wiederholung
-* 🌐 Unterstützung für HTTP- und SOCKS5-Proxys
-* 🔔 Wiedergabesteuerung über die Systembenachrichtigung
-* 🌍 Russische, englische und deutsche Sprache
+### Download
+Die neuesten Versionen findest du im Bereich **[Releases](../../releases)**.
 
-## Download
+---
 
-Der Quellcode von Chitera wird **nicht in diesem Repository veröffentlicht**.
-
-Dieses Repository dient zur Veröffentlichung fertiger App-Versionen und APK-Dateien.
-
-Die neuesten Versionen findest du unter **[Releases](../../releases)**.
-
-## Website
-
-Projektwebsite:
-
-**https://chitera.neocities.org/**
-
-## Telegram
-
-Projektneuigkeiten und Updates zu Chitera und Novar:
-
-**https://t.me/official_xero**
-
-## Status
-
-Chitera befindet sich derzeit in aktiver Entwicklung.
-
-Neue Funktionen, Fehlerbehebungen und Verbesserungen werden in zukünftigen Versionen veröffentlicht.
-
-## Wichtig
-
-Chitera ist ein Drittanbieter-Client und keine offizielle Anwendung der Dienste, mit denen die App möglicherweise interagiert.
-
-Die Verfügbarkeit einzelner Funktionen hängt von den verwendeten Netzwerkdiensten und der Netzwerkkonfiguration des Benutzers ab.
+### ⚠️ Disclaimer / Отказ от ответственности
+Chitera is a third-party client. It is not affiliated with, endorsed by, or connected to YouTube or Google. The developers are not responsible for how this software is used. Availability of features depends on network conditions and third-party service changes.
