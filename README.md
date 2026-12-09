@@ -25,7 +25,7 @@ Chitera появился как ответ на конкретную пробл�
 **Chitera создавалась с целью объединить лучшее из обоих миров:** предложить современный интерфейс, полноценный офлайн-режим и встроенный обход блокировок (DPI), избавляющий пользователя от необходимости использовать сторонние VPN-сервисы.
 
 ### ⚠️ Важное примечание по версиям
-*   **Версии ниже 2.0 (v1.0 – v1.7)** — это нативные Android-приложения, написанные на **Kotlin + Jetpack Compose**. Они использовали оригинальный C-движок ByeDPI через JNI.
+*   **Версии ниже 2.0 (v1.0 – v1.6)** — это нативные Android-приложения, написанные на **Kotlin + Jetpack Compose**. Они использовали оригинальный C-движок ByeDPI через JNI.
 *   **Версии 2.0 и выше** — это полностью переписанное с нуля приложение с единой кодовой базой для Windows, Linux и Android.
 
 ### Техническая архитектура (Chitera 2.0)
@@ -60,7 +60,7 @@ Chitera was created to address a specific gap in the market. Existing clients ge
 **Chitera aims to combine the best of both:** a modern interface, full offline capabilities, and a built-in DPI bypass mechanism, eliminating the need for third-party VPNs.
 
 ### ⚠️ Note on Versions
-*   **Versions below 2.0 (v1.0 – v1.7)** — Native Android apps written in **Kotlin + Jetpack Compose**, utilizing the original C-engine ByeDPI via JNI.
+*   **Versions below 2.0 (v1.0 – v1.6)** — Native Android apps written in **Kotlin + Jetpack Compose**, utilizing the original C-engine ByeDPI via JNI.
 *   **Version 2.0 and above** — A complete rewrite with a unified cross-platform codebase for Windows, Linux, and Android.
 
 ### Architecture Overview (Chitera 2.0)
@@ -91,7 +91,7 @@ Chitera entstand als Antwort auf eine konkrete Marktlücke. Bestehende Clients f
 **Chitera vereint das Beste aus beiden Welten:** eine moderne Benutzeroberfläche, vollwertige Offline-Funktionen und einen integrierten DPI-Bypass, der die Notwendigkeit eines Drittanbieter-VPNs überflüssig macht.
 
 ### ⚠️ Hinweis zu den Versionen
-*   **Versionen unter 2.0 (v1.0 – v1.7)** — Native Android-Apps, geschrieben in **Kotlin + Jetpack Compose** (mit ByeDPI C-Engine über JNI).
+*   **Versionen unter 2.0 (v1.0 – v1.6)** — Native Android-Apps, geschrieben in **Kotlin + Jetpack Compose** (mit ByeDPI C-Engine über JNI).
 *   **Version 2.0 und höher** — Eine komplette Neuentwicklung mit einer einheitlichen Cross-Platform-Architektur für Windows, Linux und Android.
 
 ### Architektur (Chitera 2.0)
