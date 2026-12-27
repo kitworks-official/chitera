@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d0a1f">
+<title>Chitera 2.0 — музыкальный плеер для Android, Windows и Linux</title>
+<meta name="description" content="Chitera 2.0 — бесплатный музыкальный клиент YouTube Music для Android и Windows, с экспериментальной версией Linux: тексты, Волна, библиотека, плейлисты и офлайн-воспроизведение.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="application-name" content="Chitera">
+<link rel="canonical" href="https://chitera.surge.sh/">
+<link rel="icon" href="icon.png" sizes="512x512">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="sitemap" type="application/xml" href="https://chitera.surge.sh/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chitera">
+<meta property="og:title" content="Chitera 2.0 — Music. Nothing unnecessary.">
+<meta property="og:description" content="Chitera 2.0 — бесплатный музыкальный клиент YouTube Music для Android и Windows, с экспериментальной версией Linux: тексты, Волна, библиотека, плейлисты и офлайн-воспроизведение.">
+<meta property="og:url" content="https://chitera.surge.sh/">
+<meta property="og:image" content="https://chitera.surge.sh/og-image.png">
+<meta property="og:image:secure_url" content="https://chitera.surge.sh/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chitera 2.0 — Music. Nothing unnecessary.">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chitera 2.0 — Music. Nothing unnecessary.">
+<meta name="twitter:description" content="Chitera 2.0 — бесплатный музыкальный клиент YouTube Music для Android и Windows, с экспериментальной версией Linux: тексты, Волна, библиотека, плейлисты и офлайн-воспроизведение.">
+<meta name="twitter:image" content="https://chitera.surge.sh/og-image.png">
+<meta name="twitter:image:alt" content="Chitera 2.0 — Music. Nothing unnecessary.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://chitera.surge.sh/#website",
+      "url": "https://chitera.surge.sh/",
+      "name": "Chitera",
+      "description": "Chitera 2.0 — бесплатный музыкальный клиент YouTube Music для Android и Windows, с экспериментальной версией Linux: тексты, Волна, библиотека, плейлисты и офлайн-воспроизведение.",
+      "inLanguage": [
+        "ru",
+        "en",
+        "de"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://chitera.surge.sh/#app",
+      "name": "Chitera",
+      "alternateName": "Chitera Music Player",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Android, Windows, Linux (experimental)",
+      "softwareVersion": "2.0",
+      "description": "Chitera 2.0 — бесплатный музыкальный клиент YouTube Music для Android и Windows, с экспериментальной версией Linux: тексты, Волна, библиотека, плейлисты и офлайн-воспроизведение.",
+      "url": "https://chitera.surge.sh/",
+      "screenshot": [
+        "https://chitera.surge.sh/screenshot_1.png",
+        "https://chitera.surge.sh/screenshot_2.png",
+        "https://chitera.surge.sh/screenshot_3.png",
+        "https://chitera.surge.sh/screenshot_desktop.png"
+      ],
+      "inLanguage": [
+        "ru",
+        "en",
+        "de"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "RUB"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Lynx"
+      }
+    }
+  ]
+}
+</script>
+<link href="assets/onest-2.0/fonts.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0a1f; --bg2:#14102e; --surface:#1b1640; --surface-hi:#262055; --surface-top:#322a6b;
+  --line:rgba(214,200,255,.14); --text:#f3efff; --muted:#aaa0d4;
+  --accent:#b8a4ff; --accent-hi:#e3daff; --on-accent:#1a1233; --pink:#f0b4ff;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --font:'Onest','Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(900px 700px at 15% -5%,rgba(91,63,214,.35),transparent 60%),radial-gradient(800px 700px at 90% 20%,rgba(240,180,255,.10),transparent 60%),radial-gradient(900px 800px at 50% 110%,rgba(91,63,214,.25),transparent 60%)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+img{max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+section{position:relative;padding:110px 0;overflow-x:clip}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pre{white-space:pre-line}
+
+/* scalloped shapes */
+.sc{display:block}.sc path{fill:currentColor}
+.badge{position:relative;width:68px;height:68px;flex:none;display:grid;place-items:center;color:var(--accent)}
+.badge .sc{position:absolute;inset:0;width:100%;height:100%}
+.badge .ic{position:relative;color:var(--on-accent)}
+
+/* nav */
+.nav{position:fixed;z-index:50;top:14px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 24px));height:64px;padding:0 10px 0 22px;border-radius:999px;display:flex;align-items:center;gap:14px;background:rgba(27,22,64,.72);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.02em}
+.logo img{width:34px;height:34px;border-radius:11px;background:var(--surface-hi)}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{padding:9px 16px;border-radius:999px;color:var(--muted);font-weight:600;font-size:15px;transition:.2s}
+.links a:hover{background:rgba(184,164,255,.14);color:var(--text)}
+.lang{position:relative}
+.pillbtn{display:flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(184,164,255,.10);font-weight:700;font-size:14px}
+.pillbtn:hover{background:rgba(184,164,255,.2)}
+.menu{position:absolute;right:0;top:52px;min-width:170px;padding:8px;border-radius:24px;background:var(--surface-hi);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5);display:none}
+.menu.open{display:block}
+.menu button{display:flex;gap:10px;width:100%;padding:10px 14px;border:0;background:none;border-radius:16px;text-align:left;font-weight:600}
+.menu button:hover,.menu button.on{background:rgba(184,164,255,.18)}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(184,164,255,.14);place-items:center}
+.mobile{display:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 30px;border-radius:999px;border:0;font-weight:700;font-size:17px;transition:transform .35s var(--spring),background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);color:var(--on-accent);box-shadow:0 12px 34px rgba(184,164,255,.28)}
+.btn.tonal{background:rgba(184,164,255,.16);color:var(--accent-hi);border:1px solid var(--line)}
+.btn.pink{background:var(--pink);color:#2e0f3d}
+
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;background:rgba(184,164,255,.14);color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1.02}
+h2{font-size:clamp(38px,6vw,72px);margin:18px 0 18px}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:620px}
+.center{text-align:center}.center .lead{margin:0 auto}
+
+/* hero */
+.hero{padding-top:150px;padding-bottom:60px;text-align:center}
+.new{display:inline-flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:999px;background:rgba(27,22,64,.8);border:1px solid var(--line);font-weight:600;font-size:15px;color:var(--accent-hi);transition:transform .35s var(--spring)}
+.new:hover{transform:scale(1.04)}
+.new b{padding:4px 12px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:13px}
+.hero h1{font-size:clamp(54px,10.5vw,148px);margin:26px 0 22px;letter-spacing:-.05em;line-height:.94}
+.grad{background:linear-gradient(100deg,var(--accent),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin:0 auto 34px}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.stage{position:relative;width:min(560px,100%);margin:70px auto 0;height:640px}
+.stage .blob{position:absolute;left:50%;top:50%;width:620px;height:620px;margin:-310px 0 0 -310px;color:var(--surface-hi);animation:spin 60s linear infinite}
+.stage .blob2{width:440px;height:440px;margin:-200px 0 0 -330px;color:rgba(184,164,255,.22);animation-duration:45s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.phone{position:relative;border-radius:46px;padding:9px;background:#0a0818;border:1px solid rgba(214,200,255,.22);box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.4)}
+.phone .scr{position:relative;border-radius:38px;overflow:hidden;aspect-ratio:9/19.2;background:var(--surface)}
+.phone img{display:block;width:100%;height:100%;object-fit:contain;background:#0a0818}
+.phone .scr.missing:after{content:attr(data-name);position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);font-size:13px;font-family:ui-monospace,monospace}
+.stage .phone{position:absolute;left:50%;top:0;width:300px;margin-left:-150px}
+.float{position:absolute;display:flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:16px;box-shadow:0 14px 34px rgba(0,0,0,.4);animation:bob 5s ease-in-out infinite}
+.float.f1{left:2%;top:130px;transform:rotate(-7deg)}
+.float.f2{right:0;top:290px;background:var(--accent-hi);animation-delay:-1.7s;transform:rotate(6deg)}
+.float.f3{left:6%;top:470px;background:var(--pink);color:#2e0f3d;animation-delay:-3.2s;transform:rotate(-4deg)}
+@keyframes bob{50%{translate:0 -12px}}
+
+/* marquee */
+.strip{overflow:hidden;border-block:1px solid var(--line);background:rgba(27,22,64,.5);padding:20px 0}
+.strip .track{display:flex;width:max-content;animation:slide 32s linear infinite}
+.strip span{display:flex;align-items:center;gap:34px;padding-right:34px;font-weight:800;font-size:20px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.strip i{font-style:normal;color:var(--accent)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:56px}
+.card{position:relative;overflow:hidden;border-radius:44px;padding:36px;background:var(--surface);border:1px solid var(--line);transition:transform .45s var(--spring),background .3s}
+.card:hover{transform:translateY(-6px);background:var(--surface-hi)}
+.card .num{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.card h3{font-size:clamp(28px,3vw,38px);margin:24px 0 12px}
+.card p{margin:0;color:var(--muted)}
+.card .more{display:inline-flex;gap:6px;align-items:center;margin-top:18px;color:var(--accent);font-weight:700}
+.card .top{display:flex;align-items:center;justify-content:space-between}
+.c7{grid-column:span 7}.c5{grid-column:span 5}.c6{grid-column:span 6}.c4{grid-column:span 4}.c3{grid-column:span 3}
+.card.hl{background:linear-gradient(145deg,var(--surface-top),var(--surface-hi))}
+.card.hl p{color:var(--accent-hi)}
+
+/* bypass */
+.panel{position:relative;overflow:hidden;border-radius:60px;padding:64px;background:linear-gradient(150deg,#2a2162 0%,#1b1640 55%,#150f36 100%);border:1px solid rgba(214,200,255,.2);display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;align-items:center}
+.panel .deco{position:absolute;right:-140px;top:-160px;width:520px;height:520px;color:rgba(184,164,255,.10);animation:spin 80s linear infinite;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 26px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(184,164,255,.16);border:1px solid rgba(214,200,255,.25);color:var(--accent-hi);font-weight:700;font-size:15px}
+.chip.solid{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.modes{display:grid;gap:10px}
+.mode{display:flex;align-items:center;gap:16px;padding:14px 20px;border-radius:26px;background:rgba(13,10,31,.45);border:1px solid var(--line)}
+.mode .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);flex:none;position:relative}
+.mode.on{background:rgba(184,164,255,.2);border-color:rgba(184,164,255,.6)}
+.mode.on .dot{border-color:var(--accent)}.mode.on .dot:after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--accent)}
+.mode b{display:block;font-size:17px}.mode small{display:block;color:var(--muted);font-size:14px;line-height:1.3}
+.note{display:flex;gap:14px;margin-top:22px;padding:18px 22px;border-radius:28px;background:rgba(240,180,255,.10);border:1px solid rgba(240,180,255,.28);color:var(--accent-hi);font-size:15px}
+.note .ic{color:var(--pink);margin-top:2px}
+.note b{display:block;color:var(--text);margin-bottom:2px}
+.duo{position:relative;height:700px}
+.duo .phone{position:absolute;width:285px;transition:transform .6s var(--spring)}
+.duo .p1{left:0;top:90px;transform:perspective(1400px) rotateY(18deg) rotateZ(-5deg)}
+.duo .p2{right:0;top:0;transform:perspective(1400px) rotateY(-18deg) rotateZ(5deg)}
+.duo:hover .p1{transform:perspective(1400px) rotateY(6deg) rotateZ(-2deg) translateY(-8px)}
+.duo:hover .p2{transform:perspective(1400px) rotateY(-6deg) rotateZ(2deg) translateY(-8px)}
+.cap{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:9px 18px;border-radius:999px;background:var(--accent-hi);color:var(--on-accent);font-weight:800;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.steps{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.step{display:flex;gap:18px;align-items:flex-start;padding:24px;border-radius:34px;background:rgba(13,10,31,.4);border:1px solid var(--line)}
+.step .n{width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
+.step b{display:block;font-size:20px;margin-bottom:4px}.step p{margin:0;color:var(--muted);font-size:15px}
+
+/* showcase */
+.shots{display:flex;justify-content:center;gap:44px;margin-top:70px;flex-wrap:wrap}
+.shotbox{position:relative;width:min(300px,78vw);text-align:center}
+.shotbox:nth-child(2){margin-top:54px}
+.shotbox .tag{display:inline-block;margin-top:22px;padding:8px 18px;border-radius:999px;background:rgba(184,164,255,.14);color:var(--accent-hi);font-weight:700;font-size:15px}
+.shotbox .phone{transition:transform .5s var(--spring)}
+.shotbox:hover .phone{transform:translateY(-10px) rotate(-1.5deg)}
+.shotbox .bg{position:absolute;left:50%;top:50%;width:440px;height:440px;margin:-240px 0 0 -220px;color:rgba(184,164,255,.12);animation:spin 70s linear infinite;z-index:-1}
+
+/* Desktop preview and build choices follow the existing cards and palette. */
+.desktop-shot{margin:54px auto 0;width:min(940px,100%);text-align:center}
+.desktop-shot img{display:block;width:100%;height:auto;border-radius:26px;border:1px solid var(--line);background:var(--surface);box-shadow:0 40px 90px rgba(0,0,0,.4)}
+.desktop-shot .tag{display:inline-block;margin-top:22px;padding:8px 18px;border-radius:999px;background:rgba(184,164,255,.14);color:var(--accent-hi);font-weight:700;font-size:15px}
+.platforms{width:100%;max-width:980px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin:6px auto 0}
+.platform{padding:24px 18px;border-radius:34px;background:rgba(13,10,31,.38);border:1px solid var(--line);text-align:left}
+.platform h3{font-size:clamp(24px,3vw,30px);margin:0 0 8px;letter-spacing:-.03em}.platform p{font-size:14px;color:var(--accent-hi);margin:0 0 18px;line-height:1.45}
+.builds{display:grid;gap:8px}.builds .btn{width:100%;height:auto;min-height:46px;padding:10px 12px;gap:8px;font-size:14px;justify-content:space-between;text-align:left;white-space:normal;line-height:1.3}
+.builds .btn small{color:inherit;opacity:.72;font-size:11px;font-weight:600}.builds .btn:disabled{opacity:.86;cursor:not-allowed;transform:none;box-shadow:none}.builds .btn:disabled:hover,.builds .btn:disabled:active{transform:none}
+.release-status{color:var(--accent-hi);font-size:15px;max-width:600px;margin:0 auto 12px}.legacy-download{font-size:14px;color:var(--accent-hi);margin:0 auto 12px;text-decoration:underline;text-underline-offset:3px}
+.attribution{width:100%;font-size:13px;color:var(--muted);line-height:1.55}.attribution a{text-decoration:underline;text-underline-offset:3px;color:var(--accent-hi)}
+/* mine */
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
+.four .card{padding:30px}
+.four .badge{width:64px;height:64px}
+
+/* offline */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.pair{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.tick{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;background:var(--surface-hi);border:1px solid var(--line);font-weight:700}
+.tick .ic{color:var(--accent);width:20px;height:20px;stroke-width:2.6}
+.solo{position:relative;display:grid;place-items:center;min-height:620px}
+.solo .phone{width:285px}
+.solo .bg{position:absolute;width:560px;height:560px;color:var(--surface-hi);animation:spin 70s linear infinite}
+
+/* playlists */
+.code{margin-top:20px;padding:20px 22px;border-radius:26px;background:rgba(13,10,31,.6);border:1px solid var(--line);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;line-height:1.9;color:var(--accent-hi)}
+.code small{display:block;color:var(--muted);letter-spacing:.14em;font-size:12px}
+.big{display:flex;flex-direction:column;justify-content:flex-end;background:var(--accent);color:var(--on-accent);border:0;min-height:300px}
+.big h3{font-size:clamp(40px,5vw,66px);margin:0;letter-spacing:-.045em}
+.big:hover{background:var(--accent-hi)}
+
+/* download */
+.dl{position:relative;overflow:hidden;border-radius:64px;padding:84px 40px;text-align:center;background:linear-gradient(145deg,#4a3a9a 0%,#2e2466 45%,#1b1640 100%);border:1px solid rgba(214,200,255,.25)}
+.dl .blob{position:absolute;color:rgba(255,255,255,.07);pointer-events:none;animation:spin 90s linear infinite}
+.dl .blob.a{width:520px;height:520px;left:-170px;top:-190px}.dl .blob.b{width:460px;height:460px;right:-150px;bottom:-190px;animation-direction:reverse}
+.dl > *{position:relative}
+.dl h2{margin-top:16px}
+.dl .lead{margin:0 auto 38px}
+.dlrow{display:flex;flex-direction:column;align-items:center;gap:14px}
+.btn.xl{height:68px;padding:0 44px;font-size:19px}
+.arm{display:flex;align-items:center;gap:8px;max-width:440px;color:var(--accent-hi);font-size:14.5px;line-height:1.35;opacity:.92}
+.arm .ic{width:18px;height:18px;color:var(--pink)}
+.row2{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+.row2 .btn{height:54px;font-size:16px}
+
+footer{padding:50px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+footer .in{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+footer .logo{color:var(--text)}
+footer .sp{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.up{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(184,164,255,.16);color:var(--accent-hi)}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(34px) scale(.97);transition:opacity .7s,transform .8s var(--spring)}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .links{display:none}.burger{display:grid;margin-left:auto}.lang{order:2}
+  .mobile{position:fixed;z-index:49;top:88px;left:12px;right:12px;padding:12px;border-radius:32px;background:rgba(27,22,64,.96);border:1px solid var(--line);backdrop-filter:blur(18px)}
+  .mobile.open{display:grid}
+  .mobile a{padding:15px 20px;border-radius:20px;font-weight:700}.mobile a:active{background:rgba(184,164,255,.18)}
+  section{padding:80px 0}
+  .c7,.c5,.c6,.c4,.c3{grid-column:span 12}
+  .panel{grid-template-columns:1fr;padding:34px 22px;border-radius:44px}
+  .duo{height:560px;max-width:520px;margin:0 auto;width:100%}
+  .duo .phone{width:min(235px,44vw)}
+  .steps{grid-template-columns:1fr}
+  .four{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr;gap:20px}
+  .split .txt{text-align:center}.split .pair{justify-content:center}
+  .dl{border-radius:44px;padding:60px 22px}.platforms{grid-template-columns:1fr;max-width:490px}.platform{padding:24px}.desktop-shot img{border-radius:18px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .nav{padding-left:16px}
+  .stage{height:560px;margin-top:50px}
+  .stage .phone{width:250px;margin-left:-125px}
+  .stage .blob{width:500px;height:500px;margin:-250px 0 0 -250px}
+  .stage .blob2{display:none}
+  .float{font-size:13px;padding:9px 14px}.float.f1{top:110px;left:-2px}.float.f2{top:250px;right:-2px}.float.f3{top:400px;left:0}
+  .four{grid-template-columns:1fr}
+  .card{padding:28px;border-radius:36px}
+  .btn{width:100%}.cta{flex-direction:column;padding:0 6px}.row2 .btn{width:100%}
+  .btn.xl{padding:0 24px}
+  .duo{height:470px}.duo .phone{width:44vw}
+  .cap{font-size:12px;padding:7px 12px}
+  .shotbox:nth-child(2){margin-top:20px}
+  footer .sp{margin-left:0}
+  .pillbtn .nm{display:none}
+}
+@media (max-width:355px){html[lang="en"] .hero h1{font-size:clamp(42px,14vw,54px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11.5" cy="11.5" r="9.5" stroke="currentColor" stroke-linecap="round"></circle><path d="M18.2168 18.2178L21.9994 22.0004" stroke-linecap="round" stroke="currentColor"></path></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 19C9 20.6569 7.65685 22 6 22C4.34315 22 3 20.6569 3 19C3 17.3431 4.34315 16 6 16C7.65685 16 9 17.3431 9 19Z" stroke-linecap="round" stroke="currentColor"></path><path d="M21 17C21 18.6569 19.6569 20 18 20C16.3431 20 15 18.6569 15 17C15 15.3431 16.3431 14 18 14C19.6569 14 21 15.3431 21 17Z" stroke-linecap="round" stroke="currentColor"></path><path d="M9 19V8" stroke-linecap="round" stroke="currentColor"></path><path d="M21 17V6" stroke-linecap="round" stroke="currentColor"></path><path d="M11.7351 5.08836L15.7351 3.75503C18.1376 2.95419 19.3388 2.55378 20.1694 3.15242C21 3.75107 21 5.0173 21 7.54976V8.00006L9 12.0001V8.88309C9 7.49165 9 6.79593 9.37752 6.27215C9.75503 5.74838 10.4151 5.52837 11.7351 5.08836Z" stroke-linecap="round" stroke="currentColor"></path></symbol>
+  <symbol id="i-library" viewBox="0 0 24 24"><path d="M19.5627 7C19.7913 5.69523 18.7873 4.5 17.4627 4.5H6.53885C5.21421 4.5 4.2102 5.69523 4.43882 7" stroke-linecap="round" stroke="currentColor"></path><path d="M17.4999 4.5C17.5283 4.24092 17.5425 4.11135 17.5427 4.00435C17.545 2.98072 16.7739 2.12064 15.7561 2.01142C15.6497 2 15.5194 2 15.2588 2H8.74099C8.48035 2 8.35002 2 8.24362 2.01142C7.22584 2.12064 6.45481 2.98072 6.45704 4.00434C6.45727 4.11135 6.47146 4.2409 6.49983 4.5" stroke-linecap="round" stroke="currentColor"></path><path d="M12 16.4998C12 17.3283 11.3284 17.9998 10.5 17.9998C9.67157 17.9998 9 17.3283 9 16.4998C9 15.6714 9.67157 14.9998 10.5 14.9998C11.3284 14.9998 12 15.6714 12 16.4998ZM12 16.4998V11.9998M13.4429 13.1694L12.5606 12.6988C12.5305 12.6827 12.5154 12.6747 12.5016 12.6668C12.2011 12.494 12.0115 12.178 12.0005 11.8316C12 11.8157 12 11.7987 12 11.7645C12 11.679 12 11.6362 12.0018 11.6059C12.0444 10.9048 12.7776 10.4648 13.4163 10.7573C13.4438 10.7699 13.4816 10.79 13.5571 10.8303L14.4394 11.3009C14.4696 11.3169 14.4846 11.325 14.4984 11.3329C14.7989 11.5056 14.9885 11.8216 14.9995 12.168C15 12.1839 15 12.201 15 12.2351C15 12.3207 15 12.3635 14.9982 12.3937C14.9556 13.0949 14.2224 13.5348 13.5837 13.2424C13.5562 13.2298 13.5184 13.2096 13.4429 13.1694Z" stroke-linecap="round" stroke="currentColor"></path><path d="M2.38351 13.793C1.93748 10.6294 1.71447 9.04765 2.66232 8.02383C3.61017 7 5.29758 7 8.67239 7H15.3276C18.7024 7 20.3898 7 21.3377 8.02383C22.2855 9.04765 22.0625 10.6294 21.6165 13.793L21.1935 16.793C20.8437 19.2739 20.6689 20.5143 19.7717 21.2572C18.8745 22 17.5512 22 14.9046 22H9.09536C6.44881 22 5.12553 22 4.22834 21.2572C3.33115 20.5143 3.15626 19.2739 2.80648 16.793L2.38351 13.793Z" stroke-linecap="round" stroke="currentColor"></path></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M12 4L12 20" stroke-linecap="round" stroke="currentColor"></path><path d="M16 7L16 17" stroke-linecap="round" stroke="currentColor"></path><path d="M8 7L8 17" stroke-linecap="round" stroke="currentColor"></path><path d="M20 11L20 13" stroke-linecap="round" stroke="currentColor"></path><path d="M4 11L4 13" stroke-linecap="round" stroke="currentColor"></path></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M17 9.00195C19.175 9.01406 20.3529 9.11051 21.1213 9.8789C22 10.7576 22 12.1718 22 15.0002V16.0002C22 18.8286 22 20.2429 21.1213 21.1215C20.2426 22.0002 18.8284 22.0002 16 22.0002H16H8C5.17157 22.0002 3.75736 22.0002 2.87868 21.1215C2 20.2429 2 18.8286 2 16.0002V15.0002C2 12.1718 2 10.7576 2.87868 9.87889C3.64706 9.11051 4.82497 9.01406 7 9.00195" stroke-linecap="round" stroke="currentColor"></path><path d="M12 2L12 15M15 11.5L12 15L9 11.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12H20M14 18L20 12L14 6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M21 11.9914C21 11.4234 21 10.8996 21 10.4167C21 7.21907 21 5.62028 20.6225 5.08241C20.245 4.54454 18.7417 4.02996 15.7351 3.00079L15.1623 2.80472C13.595 2.26824 12.8114 2 12 2C11.1886 2 10.405 2.26824 8.83772 2.80472L8.26491 3.00079C5.25832 4.02996 3.75503 4.54454 3.37752 5.08241C3 5.62028 3 7.21907 3 10.4167C3 10.8996 3 11.4234 3 11.9914C3 17.6294 7.23896 20.3655 9.89856 21.5273C10.62 21.8424 10.9807 22 12 22C13.0193 22 13.38 21.8424 14.1014 21.5273C16.761 20.3655 21 17.6294 21 11.9914Z" stroke-linecap="round" stroke="currentColor"></path><path d="M9.5 12.4L10.9286 14L14.5 10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M8.96173 18.9108C6.01943 16.5913 2 14 2 9.13704C2 4.2741 7.50016 0.825403 12 5.50057C16.4998 0.825403 22 4.2741 22 9.13704C22 14 17.9806 16.5913 15.0383 18.9108C14 19.7293 13 20.4999 12 20.4999C11 20.4999 10 19.7293 8.96173 18.9108Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-linecap="round"></circle><path d="M12 17V11" stroke-linecap="round" stroke="currentColor"></path><path d="M12 8H12.0001" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13L9 17L19 7" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M20 7L4 7" stroke-linecap="round" stroke="currentColor"></path><path d="M15 12L4 12" stroke-linecap="round" stroke="currentColor"></path><path d="M9 17H4" stroke-linecap="round" stroke="currentColor"></path></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><path d="M22 12C22 13.3132 21.7413 14.6136 21.2388 15.8268C20.7362 17.0401 19.9997 18.1425 19.0711 19.0711C18.1425 19.9997 17.0401 20.7362 15.8268 21.2388C14.6136 21.7413 13.3132 22 12 22C10.6868 22 9.38642 21.7413 8.17317 21.2388C6.95991 20.7362 5.85752 19.9997 4.92893 19.0711C4.00035 18.1425 3.26375 17.0401 2.7612 15.8268C2.25866 14.6136 2 13.3132 2 12C2 10.6868 2.25866 9.38642 2.76121 8.17316C3.26375 6.95991 4.00035 5.85752 4.92893 4.92893C5.85752 4.00035 6.95991 3.26375 8.17317 2.7612C9.38642 2.25866 10.6868 2 12 2C13.3132 2 14.6136 2.25866 15.8268 2.76121C17.0401 3.26375 18.1425 4.00035 19.0711 4.92893C19.9997 5.85752 20.7362 6.95991 21.2388 8.17317C21.7413 9.38642 22 10.6868 22 12L22 12Z" stroke-linecap="round" stroke="currentColor"></path><path d="M16 12C16 13.3132 15.8965 14.6136 15.6955 15.8268C15.4945 17.0401 15.1999 18.1425 14.8284 19.0711C14.457 19.9997 14.016 20.7362 13.5307 21.2388C13.0454 21.7413 12.5253 22 12 22C11.4747 22 10.9546 21.7413 10.4693 21.2388C9.98396 20.7362 9.54301 19.9997 9.17157 19.0711C8.80014 18.1425 8.5055 17.0401 8.30448 15.8268C8.10346 14.6136 8 13.3132 8 12C8 10.6868 8.10346 9.38642 8.30448 8.17316C8.5055 6.95991 8.80014 5.85752 9.17157 4.92893C9.54301 4.00035 9.98396 3.26375 10.4693 2.7612C10.9546 2.25866 11.4747 2 12 2C12.5253 2 13.0454 2.25866 13.5307 2.76121C14.016 3.26375 14.457 4.00035 14.8284 4.92893C15.1999 5.85752 15.4945 6.95991 15.6955 8.17317C15.8965 9.38642 16 10.6868 16 12L16 12Z" stroke-linecap="round" stroke="currentColor"></path><path d="M2 12H22" stroke-linecap="round" stroke="currentColor"></path></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M20 7L4 7" stroke-linecap="round" stroke="currentColor"></path><path d="M20 12L4 12" stroke-linecap="round" stroke="currentColor"></path><path d="M20 17L4 17" stroke-linecap="round" stroke="currentColor"></path></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M19.0068 5L5.00684 19" stroke-linecap="round" stroke="currentColor"></path><path d="M19 19L5 5" stroke-linecap="round" stroke="currentColor"></path></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path d="M17 12L10 12M13 9L10 12L13 15" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M7 16V8" stroke-linecap="round" stroke="currentColor"></path><path d="M12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C22 4.92893 22 7.28595 22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22Z" stroke-linecap="round" stroke="currentColor"></path></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20L12 4M6 10L12 4L18 10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M19 9L12 15L5 9" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24"><path d="M4 12C4 16.4183 7.58172 20 12 20C16.4183 20 20 16.4183 20 12" stroke-linecap="round" stroke="currentColor"></path><path d="M12 4L12 14M9 11L12 14L15 11" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></symbol>
+</svg>
+
+<header class="nav">
+  <a class="logo" href="#home"><img src="icon.png" alt="" onerror="this.style.visibility='hidden'">chitera.</a>
+  <nav class="links">
+    <a href="#features" data-i18n="nav.features">Возможности</a>
+    <a href="#network" data-i18n="nav.bypass">Обход YouTube</a>
+    <a href="#playlists" data-i18n="nav.playlists">Плейлисты</a>
+    <a href="#download" data-i18n="nav.download">Скачать</a>
+  </nav>
+  <div class="lang">
+    <button class="pillbtn" id="langBtn" aria-haspopup="true" aria-expanded="false"><span id="langFlag">🇷🇺</span><span class="nm" id="langCode">RU</span><svg class="ic" style="width:16px;height:16px"><use href="#i-chev"/></svg></button>
+    <div class="menu" id="langMenu">
+      <button data-l="ru">🇷🇺 Русский</button><button data-l="en">🇬🇧 English</button><button data-l="de">🇩🇪 Deutsch</button>
+    </div>
+  </div>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
+</header>
+<nav class="mobile" id="mobile">
+  <a href="#features" data-i18n="nav.features">Возможности</a>
+  <a href="#network" data-i18n="nav.bypass">Обход YouTube</a>
+  <a href="#playlists" data-i18n="nav.playlists">Плейлисты</a>
+  <a href="#download" data-i18n="nav.download">Скачать</a>
+</nav>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <a class="new rv" href="#features"><b data-i18n="hero.badge">2.0</b><span data-i18n="hero.new">Новая Chitera для ПК и Android</span><svg class="ic" style="width:18px;height:18px"><use href="#i-arrow"/></svg></a>
+    <h1 class="rv"><span data-i18n="hero.title1">Музыка.</span><br><span class="grad" data-i18n="hero.title2">Без лишнего.</span></h1>
+    <p class="lead rv" data-i18n="hero.description">Chitera 2.0 — бесплатный клиент YouTube Music для Android и Windows, с экспериментальной версией Linux. Поиск, Волна, синхронизированные тексты, личная библиотека и музыка офлайн.</p>
+    <div class="cta rv">
+      <a class="btn primary" href="#download"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="hero.button1">Скачать Chitera</span></a>
+      <a class="btn tonal" href="#features"><span data-i18n="hero.button2">Узнать больше</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="stage rv">
+      <svg class="sc blob" data-n="9" data-amp="4"></svg>
+      <svg class="sc blob blob2" data-n="7" data-amp="5"></svg>
+      <div class="phone"><div class="scr" data-name="screenshot_1.png"><img src="screenshot_1.png" alt="Полноэкранный плеер Chitera на Android" data-i18n-alt="image.hero" data-n="1"></div></div>
+      <div class="float f1"><svg class="ic" style="width:20px;height:20px"><use href="#i-download"/></svg><span data-i18n="hero.c1">Офлайн</span></div>
+      <div class="float f2"><svg class="ic" style="width:20px;height:20px"><use href="#i-heart"/></svg><span data-i18n="hero.c2">Без подписок</span></div>
+      <div class="float f3"><svg class="ic" style="width:20px;height:20px"><use href="#i-shield"/></svg><span data-i18n="hero.c3">ПК + Android</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="kicker" data-i18n="features.kicker">Возможности</span>
+      <h2 class="pre" data-i18n="features.title">Всё необходимое.
+Ничего лишнего.</h2>
+      <p class="lead" data-i18n="features.description">Chitera создана вокруг самого главного — музыки.</p>
+    </div>
+    <div class="bento">
+      <article class="card c7 rv"><div class="top"><span class="num">01 / Search</span><div class="badge"><svg class="sc" data-n="8" data-amp="4"></svg><svg class="ic"><use href="#i-search"/></svg></div></div><h3 data-i18n="feature.search.title">Найди музыку</h3><p data-i18n="feature.search.text">Треки, исполнители, альбомы и плейлисты — поиск с категориями и продолжением результатов.</p></article>
+      <article class="card c5 rv"><div class="top"><span class="num">02 / Player</span><div class="badge"><svg class="sc" data-n="9" data-amp="4"></svg><svg class="ic"><use href="#i-music"/></svg></div></div><h3 data-i18n="feature.player.title">Просто слушай</h3><p data-i18n="feature.player.text">Адаптивный мини-плеер и полноэкранный плеер, очередь, синхронизированные тексты и настройка оформления.</p><a class="more" href="#interface"><span data-i18n="screen.player">Full Player</span><svg class="ic" style="width:18px;height:18px"><use href="#i-arrow"/></svg></a></article>
+      <article class="card c5 rv"><div class="top"><span class="num">03 / Library</span><div class="badge"><svg class="sc" data-n="10" data-amp="4"></svg><svg class="ic"><use href="#i-library"/></svg></div></div><h3 data-i18n="feature.library.title">Твоя библиотека</h3><p data-i18n="feature.library.text">Единое избранное, история, плейлисты и скачанные треки. Синхронизация с YouTube Music при входе и включённой настройке.</p></article>
+      <article class="card c7 hl rv"><div class="top"><span class="num">04 / Discovery</span><div class="badge"><svg class="sc" data-n="7" data-amp="5"></svg><svg class="ic"><use href="#i-wave"/></svg></div></div><h3 data-i18n="feature.discovery.title">Персональная Волна</h3><p data-i18n="feature.discovery.text">Непрерывная подборка на основе любимых треков, прослушиваний и настроения. Настрой долю новых находок; Волна учитывает лайки и пропуски.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- BYPASS / NETWORK -->
+<section id="network" style="padding-top:40px">
+  <div class="wrap">
+    <div class="panel rv">
+      <svg class="sc deco" data-n="10" data-amp="4"></svg>
+      <div style="position:relative">
+        <span class="kicker"><svg class="ic" style="width:16px;height:16px"><use href="#i-shield"/></svg><span data-i18n="bypass.kicker">Доставка контента</span></span>
+        <h2 class="pre" data-i18n="bypass.title">YouTube тормозит?
+Обход уже внутри.</h2>
+        <p class="lead" data-i18n="bypass.description">Chitera поддерживает встроенный ByeDPI, прямое подключение и свой прокси. Настройка относится только к приложению; доступность YouTube Music зависит от сети, провайдера и региона.</p>
+        <div class="chips">
+          <span class="chip solid" data-i18n="bypass.chip1">Бесплатно</span><span class="chip" data-i18n="bypass.chip2">Внутри приложения</span><span class="chip" data-i18n="bypass.chip3">Стратегии на ПК</span>
+        </div>
+        <div class="modes">
+          <div class="mode"><span class="dot"></span><div><b data-i18n="mode.direct.title">Напрямую</b><small data-i18n="mode.direct.text">Подключение без использования прокси</small></div></div>
+          <div class="mode"><span class="dot"></span><div><b data-i18n="mode.proxy.title">Свой прокси</b><small data-i18n="mode.proxy.text">Собственный HTTP или SOCKS5 прокси</small></div></div>
+          <div class="mode on"><span class="dot"></span><div><b>ByeDPI</b><small data-i18n="mode.bye.text">Локальный SOCKS5-движок ByeDPI</small></div></div>
+        </div>
+        <div class="note"><svg class="ic"><use href="#i-info"/></svg><div><b data-i18n="bypass.note.title">Важно знать</b><span data-i18n="bypass.note.text">ByeDPI — не VPN: он не скрывает IP и не шифрует трафик. Работает ли обход, зависит от провайдера и региона.</span></div></div>
+      </div>
+      <div class="duo" style="position:relative">
+         <div class="phone p1"><div class="scr" data-name="screenshot_3.png"><img src="screenshot_3.png" alt="Библиотека Chitera на Android" data-i18n-alt="image.library" data-n="4"></div><span class="cap" data-i18n="bypass.cap1">Библиотека</span></div>
+         <div class="phone p2"><div class="scr" data-name="screenshot_2.png"><img src="screenshot_2.png" alt="Синхронный текст в плеере Chitera" data-i18n-alt="image.lyrics" data-n="5"></div><span class="cap" data-i18n="bypass.cap2">Синхронный текст</span></div>
+       </div>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><div><b data-i18n="bypass.step1.title">Выбери режим</b><p data-i18n="bypass.step1.text">Открой настройки доставки контента и выбери подключение, подходящее твоей сети.</p></div></div>
+        <div class="step"><span class="n">2</span><div><b data-i18n="bypass.step2.title">Проверка стратегий</b><p data-i18n="bypass.step2.text">На компьютере можно проверить доступные стратегии и выбрать подходящую. Результат зависит от сети и не гарантирует доступ.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERFACE -->
+<section id="interface">
+  <div class="wrap center">
+    <div class="rv">
+      <span class="kicker" data-i18n="showcase.kicker">Интерфейс</span>
+      <h2 data-i18n="showcase.title">Музыка должна быть удобной.</h2>
+      <p class="lead" data-i18n="showcase.description">Material 3 Expressive, динамические цвета обложек, темы и шрифты. На Android — три плеерных виджета; на ПК — адаптивная раскладка. На скриншотах демонстрационная библиотека.</p>
+    </div>
+    <div class="shots">
+      <div class="shotbox rv"><svg class="sc bg" data-n="8" data-amp="5"></svg><div class="phone"><div class="scr" data-name="screenshot_2.png"><img src="screenshot_2.png" alt="Синхронный текст в плеере Chitera" data-i18n-alt="image.lyrics" data-n="2" loading="lazy"></div></div><span class="tag">01 · <span data-i18n="screen.lyrics">Синхронный текст</span></span></div>
+      <div class="shotbox rv"><svg class="sc bg" data-n="9" data-amp="5"></svg><div class="phone"><div class="scr" data-name="screenshot_1.png"><img src="screenshot_1.png" alt="Полноэкранный плеер Chitera на Android" data-i18n-alt="image.hero" data-n="1" loading="lazy"></div></div><span class="tag">02 · <span data-i18n="screen.player">Full Player</span></span></div>
+    </div>
+    <div class="desktop-shot rv"><img src="screenshot_desktop.png" alt="Плеер Chitera на Windows" data-i18n-alt="image.desktop" width="1920" height="1080" loading="lazy"><span class="tag">03 · <span data-i18n="screen.desktop">Плеер на Windows</span></span></div>
+  </div>
+</section>
+
+<!-- MINE -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="kicker" data-i18n="horizontal.kicker">Всё в одном месте</span>
+      <h2 class="pre" data-i18n="horizontal.title">Твоя музыка.
+Твои правила.</h2>
+      <p class="lead" data-i18n="horizontal.description">Библиотека, плейлисты, офлайн и рекомендации — всё рядом.</p>
+    </div>
+    <div class="four">
+      <article class="card rv"><div class="badge"><svg class="sc" data-n="8" data-amp="4"></svg><svg class="ic"><use href="#i-library"/></svg></div><h3 data-i18n="horizontal.library">Библиотека</h3><p data-i18n="feature.library.text">Единое избранное, история, плейлисты и скачанные треки. Синхронизация с YouTube Music при входе и включённой настройке.</p></article>
+      <article class="card rv"><div class="badge"><svg class="sc" data-n="9" data-amp="4"></svg><svg class="ic"><use href="#i-list"/></svg></div><h3 data-i18n="horizontal.playlists">Плейлисты</h3><p data-i18n="playlist.create.text">Любимые треки, музыка для дороги, отдельные альбомы или любой другой набор песен.</p></article>
+      <article class="card rv"><div class="badge"><svg class="sc" data-n="10" data-amp="4"></svg><svg class="ic"><use href="#i-download"/></svg></div><h3 data-i18n="horizontal.offline">Offline</h3><p data-i18n="offline.short">Загруженные треки играют без интернета.</p></article>
+      <article class="card hl rv"><div class="badge"><svg class="sc" data-n="7" data-amp="5"></svg><svg class="ic"><use href="#i-wave"/></svg></div><h3 data-i18n="horizontal.wave">Волна</h3><p data-i18n="feature.discovery.text">Непрерывная подборка на основе любимых треков, прослушиваний и настроения. Настрой долю новых находок; Волна учитывает лайки и пропуски.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- OFFLINE -->
+<section id="offline">
+  <div class="wrap split">
+    <div class="txt rv">
+      <span class="kicker" data-i18n="offline.kicker">Offline</span>
+      <h2 data-i18n="offline.title">Скачал — значит слушаешь.</h2>
+      <p class="lead" data-i18n="offline.description">Отдельный менеджер загрузок: активная очередь, прогресс и отмена. Скачанные треки доступны офлайн; удаление копии не стирает избранное или плейлисты.</p>
+      <div class="pair"><span class="tick"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="offline.downloaded">Скачано</span></span><span class="tick"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="offline.available">Офлайн</span></span></div>
+    </div>
+    <div class="solo rv"><svg class="sc bg" data-n="9" data-amp="4"></svg><div class="phone"><div class="scr" data-name="screenshot_3.png"><img src="screenshot_3.png" alt="Библиотека Chitera со скачанными треками" data-i18n-alt="image.offline" data-n="3" loading="lazy"></div></div></div>
+  </div>
+</section>
+
+<!-- PLAYLISTS -->
+<section id="playlists" style="padding-top:30px">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="kicker" data-i18n="playlists.kicker">Плейлисты</span>
+      <h2 data-i18n="playlists.title">Не только избранное.</h2>
+      <p class="lead" data-i18n="playlists.description">Создавай собственные плейлисты и собирай музыку так, как тебе удобно.</p>
+    </div>
+    <div class="bento">
+      <article class="card c6 rv"><span class="num" data-i18n="playlist.create.kicker">Your library</span><h3 data-i18n="playlist.create.title">Собирай свои подборки.</h3><p data-i18n="playlist.create.text">Любимые треки, музыка для дороги, отдельные альбомы или любой другой набор песен.</p></article>
+      <article class="card c6 big rv"><h3>Your music.<br>Your way.</h3></article>
+      <article class="card c12 rv" style="grid-column:span 12"><div class="split" style="gap:30px"><div><span class="num" data-i18n="playlist.import.kicker">Import</span><h3 data-i18n="playlist.import.title">Импортируй списки.</h3><p data-i18n="playlist.import.text">Импортируй список «Название — Автор» и сохраняй подборки. Экспортируй любимые треки в текст; повторяющиеся локальные вхождения сохраняются.</p></div><div class="code"><small>TITLE — ARTIST</small>Give Me Your Love — Reech<br>Numb — Linkin Park<br>Believer — Imagine Dragons</div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section id="download" style="padding-top:30px">
+  <div class="wrap">
+    <div class="dl rv">
+      <svg class="sc blob a" data-n="10" data-amp="4"></svg><svg class="sc blob b" data-n="8" data-amp="5"></svg>
+      <span class="kicker" style="background:rgba(255,255,255,.14);color:var(--accent-hi)" data-i18n="download.kicker">Get Chitera</span>
+      <h2 data-i18n="download.title">Готов слушать?</h2>
+      <p class="lead" data-i18n="download.description">Chitera 2.0 — бесплатно, без подписок. Поддержка проекта добровольная.</p>
+      <div class="dlrow"><p class="release-status" data-i18n="download.status">Прямые ссылки на установочные файлы последнего релиза GitHub. Файлы становятся доступны после публикации соответствующего релиза.</p><a class="legacy-download" href="https://github.com/kitworks-official/chitera/releases/download/v1.6/app-release.apk" data-i18n="download.legacy">Прежняя версия Android (1.6)</a>
+         <div class="platforms"><article class="platform"><h3>Windows</h3><p data-i18n="download.windows">Установщик x64</p><div class="builds"><a class="btn tonal" href="https://github.com/kitworks-official/chitera/releases/latest/download/Chitera_0.2.0_x64-setup.exe" data-build="windows-x64"><span>Installer · x64</span><small data-i18n="download.direct">Скачать</small></a></div></article><article class="platform"><h3>Android</h3><p data-i18n="download.android">APK для ARM и универсальная версия</p><div class="builds"><a class="btn tonal" href="https://github.com/kitworks-official/chitera/releases/latest/download/app-arm64-release.apk" data-build="android-arm64-v8a"><span>arm64-v8a</span><small data-i18n="download.direct">Скачать</small></a><a class="btn tonal" href="https://github.com/kitworks-official/chitera/releases/latest/download/app-arm-release.apk" data-build="android-armeabi-v7a"><span>armeabi-v7a</span><small data-i18n="download.direct">Скачать</small></a><a class="btn tonal" href="https://github.com/kitworks-official/chitera/releases/latest/download/app-universal-release.apk" data-build="android-universal"><span>Universal</span><small data-i18n="download.direct">Скачать</small></a></div></article><article class="platform"><h3>Linux</h3><p data-i18n="download.linux">Экспериментально · glibc 2.39+</p><div class="builds"><a class="btn tonal" href="https://github.com/kitworks-official/chitera/releases/latest/download/Chitera_0.2.0_linux_amd64_experimental.deb" data-build="linux-deb"><span>.deb · amd64</span><small data-i18n="download.direct">Скачать</small></a><a class="btn tonal" href="https://github.com/kitworks-official/chitera/releases/latest/download/Chitera_0.2.0_linux_x86_64_experimental.AppImage" data-build="linux-appimage"><span>AppImage · x86_64</span><small data-i18n="download.direct">Скачать</small></a></div></article></div>
+         <p class="arm" style="margin:0"><svg class="ic"><use href="#i-info"/></svg><span data-i18n="download.migration">Переход с Kotlin-версии 1.x: перед удалением старого приложения экспортируй избранное и плейлисты. Автоматического переноса старых данных нет.</span></p>
+       </div>
+      <div class="row2">
+        <a class="btn tonal" href="https://t.me/official_xero" target="_blank" rel="noopener"><svg class="ic"><use href="#i-tg"/></svg><span data-i18n="download.telegram">Telegram-канал</span></a>
+        <a class="btn pink" href="https://dalink.to/xero_tech" target="_blank" rel="noopener"><svg class="ic"><use href="#i-heart"/></svg><span data-i18n="download.support">Поддержать проект</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap in">
+    <a class="logo" href="#home"><img src="icon.png" alt="" onerror="this.style.visibility='hidden'">chitera.</a>
+    <span><span data-i18n="footer">Музыкальный клиент • 2026</span> • <span data-i18n="footer.creator">Создатель: Lynx</span></span>
+    <div class="sp">
+      <a class="up" href="https://t.me/official_xero" target="_blank" rel="noopener" aria-label="Telegram"><svg class="ic"><use href="#i-tg"/></svg></a>
+      <a class="up" href="https://dalink.to/xero_tech" target="_blank" rel="noopener" aria-label="Donate"><svg class="ic"><use href="#i-heart"/></svg></a>
+      <a class="up" href="#home" aria-label="Up"><svg class="ic"><use href="#i-up"/></svg></a>
+    </div>
+    <div class="attribution"><a href="https://www.figma.com/community/file/1166831539721848736" target="_blank" rel="noopener">Solar Icons Set — 480 Design</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. <span data-i18n="footer.solar">Выбраны линейные иконки; размеры и цвета адаптированы к сайту.</span><br><span data-i18n="footer.onest">Шрифт Onest — The Onest Project Authors,</span> <a href="assets/onest-2.0/LICENSE.txt">SIL OFL 1.1</a>.</div>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const L = ['ru','en','de'];
+const FLAGS = {ru:'🇷🇺',en:'🇬🇧',de:'🇩🇪'};
+const T = {
+ "nav.features":["Возможности","Features","Funktionen"],
+ "nav.bypass":["Обход YouTube","YouTube bypass","YouTube-Umgehung"],
+ "nav.playlists":["Плейлисты","Playlists","Playlists"],
+ "nav.download":["Скачать","Download","Download"],
+ "hero.badge":["2.0","2.0","2.0"],
+ "hero.new":["Новая Chitera для ПК и Android","New Chitera for desktop and Android","Neue Chitera für PC und Android"],
+ "hero.title1":["Музыка.","Music.","Musik."],
+ "hero.title2":["Без лишнего.","Nothing unnecessary.","Ohne Unnötiges."],
+ "hero.description":["Chitera 2.0 — бесплатный клиент YouTube Music для Android и Windows, с экспериментальной версией Linux. Поиск, Волна, синхронизированные тексты, личная библиотека и музыка офлайн.","Chitera 2.0 is a free YouTube Music client for Android and Windows, with an experimental Linux version. Search, Wave, synchronized lyrics, your library and offline listening.","Chitera 2.0 ist ein kostenloser YouTube-Music-Client für Android und Windows mit experimenteller Linux-Version. Suche, Welle, synchronisierte Songtexte, deine Bibliothek und Offline-Wiedergabe."],
+ "hero.button1":["Скачать Chitera","Download Chitera","Chitera herunterladen"],
+ "hero.button2":["Узнать больше","Learn more","Mehr erfahren"],
+ "hero.c1":["Офлайн","Offline","Offline"],
+ "hero.c2":["Без подписок","No subscriptions","Ohne Abo"],
+ "hero.c3":["ПК + Android","PC + Android","PC + Android"],
+ "features.kicker":["Возможности","Features","Funktionen"],
+ "features.title":["Всё необходимое.\nНичего лишнего.","Everything you need.\nNothing unnecessary.","Alles, was du brauchst.\nNichts Unnötiges."],
+ "features.description":["Chitera создана вокруг самого главного — музыки.","Chitera is built around the most important thing — music.","Chitera konzentriert sich auf das Wichtigste — Musik."],
+ "feature.search.title":["Найди музыку","Find your music","Finde deine Musik"],
+ "feature.search.text":["Треки, исполнители, альбомы и плейлисты — поиск с категориями и продолжением результатов.","Find tracks, artists, albums and playlists with search categories and more results as you scroll.","Titel, Künstler, Alben und Playlists – Suche mit Kategorien und weiteren Ergebnissen beim Scrollen."],
+ "feature.player.title":["Просто слушай","Just listen","Einfach zuhören"],
+ "feature.player.text":["Адаптивный мини-плеер и полноэкранный плеер, очередь, синхронизированные тексты и настройка оформления.","Adaptive mini player and full player, queue, synchronized lyrics and visual customization.","Adaptiver Mini- und Vollbildplayer, Warteschlange, synchronisierte Songtexte und anpassbares Design."],
+ "feature.library.title":["Твоя библиотека","Your library","Deine Bibliothek"],
+ "feature.library.text":["Единое избранное, история, плейлисты и скачанные треки. Синхронизация с YouTube Music при входе и включённой настройке.","Unified favorites, history, playlists and downloaded tracks. Sync with YouTube Music when signed in and enabled.","Gemeinsame Favoriten, Verlauf, Playlists und heruntergeladene Titel. Synchronisierung mit YouTube Music nach Anmeldung und Aktivierung."],
+ "feature.discovery.title":["Персональная Волна","Personal Wave","Persönliche Welle"],
+ "feature.discovery.text":["Непрерывная подборка на основе любимых треков, прослушиваний и настроения. Настрой долю новых находок; Волна учитывает лайки и пропуски.","A continuous mix based on favorite tracks, listening and mood. Adjust the share of new discoveries; Wave takes likes and skips into account.","Ein fortlaufender Mix nach Lieblingstiteln, Hörverlauf und Stimmung. Wähle den Anteil neuer Entdeckungen; Welle berücksichtigt Likes und übersprungene Titel."],
+ "bypass.kicker":["Доставка контента","Content delivery","Inhaltsübertragung"],
+ "bypass.title":["YouTube тормозит?\nОбход уже внутри.","YouTube slow?\nThe bypass is built in.","YouTube lahmt?\nDie Umgehung ist eingebaut."],
+ "bypass.description":["Chitera поддерживает встроенный ByeDPI, прямое подключение и свой прокси. Настройка относится только к приложению; доступность YouTube Music зависит от сети, провайдера и региона.","Chitera supports built-in ByeDPI, direct connections and a custom proxy. These settings apply only to the app; YouTube Music availability depends on your network, provider and region.","Chitera unterstützt integriertes ByeDPI, direkte Verbindungen und einen eigenen Proxy. Die Einstellungen gelten nur für die App; die Verfügbarkeit von YouTube Music hängt vom Netzwerk, Anbieter und der Region ab."],
+ "bypass.chip1":["Бесплатно","Free","Kostenlos"],
+ "bypass.chip2":["Внутри приложения","In-app","In der App"],
+ "bypass.chip3":["Стратегии на ПК","Desktop strategies","Desktop-Strategien"],
+ "mode.direct.title":["Напрямую","Direct","Direkt"],
+ "mode.direct.text":["Подключение без использования прокси","Connect without using a proxy","Verbindung ohne Proxy"],
+ "mode.proxy.title":["Свой прокси","Custom proxy","Eigener Proxy"],
+ "mode.proxy.text":["Собственный HTTP или SOCKS5 прокси","Your own HTTP or SOCKS5 proxy","Dein eigener HTTP- oder SOCKS5-Proxy"],
+ "mode.bye.text":["Локальный SOCKS5-движок ByeDPI","Local ByeDPI SOCKS5 engine","Lokale ByeDPI-SOCKS5-Engine"],
+ "bypass.note.title":["Важно знать","Good to know","Gut zu wissen"],
+ "bypass.note.text":["ByeDPI — не VPN: он не скрывает IP и не шифрует трафик. Работает ли обход, зависит от провайдера и региона.","ByeDPI is not a VPN: it doesn't hide your IP or encrypt traffic. Whether it works depends on your ISP and region.","ByeDPI ist kein VPN: Es verbirgt deine IP nicht und verschlüsselt keinen Datenverkehr. Ob es funktioniert, hängt von Anbieter und Region ab."],
+ "bypass.cap1":["Библиотека","Library","Bibliothek"],
+ "bypass.cap2":["Синхронный текст","Synced lyrics","Synchronisierte Songtexte"],
+ "bypass.step1.title":["Выбери режим","Choose a mode","Modus wählen"],
+ "bypass.step1.text":["Открой настройки доставки контента и выбери подключение, подходящее твоей сети.","Open content delivery settings and choose a connection that fits your network.","Öffne die Einstellungen zur Inhaltsübertragung und wähle eine passende Verbindung."],
+ "bypass.step2.title":["Проверка стратегий","Strategy check","Strategien prüfen"],
+ "bypass.step2.text":["На компьютере можно проверить доступные стратегии и выбрать подходящую. Результат зависит от сети и не гарантирует доступ.","On desktop, you can check available strategies and choose a suitable one. Results depend on the network and do not guarantee access.","Auf dem PC kannst du verfügbare Strategien prüfen und eine passende wählen. Die Ergebnisse sind netzabhängig und garantieren keinen Zugriff."],
+ "showcase.kicker":["Интерфейс","Interface","Interface"],
+ "showcase.title":["Музыка должна быть удобной.","Music should feel effortless.","Musik sollte einfach sein."],
+ "showcase.description":["Material 3 Expressive, динамические цвета обложек, темы и шрифты. На Android — три плеерных виджета; на ПК — адаптивная раскладка. На скриншотах демонстрационная библиотека.","Material 3 Expressive, adaptive artwork colors, themes and fonts. Android has three player widgets; desktop has an adaptive layout. Screenshots show a demo library.","Material 3 Expressive, dynamische Coverfarben, Designs und Schriften. Android bietet drei Player-Widgets, der Desktop ein adaptives Layout. Screenshots zeigen eine Demo-Bibliothek."],
+ "screen.player":["Full Player","Full Player","Full Player"],
+ "horizontal.kicker":["Всё в одном месте","Everything in one place","Alles an einem Ort"],
+ "horizontal.title":["Твоя музыка.\nТвои правила.","Your music.\nYour rules.","Deine Musik.\nDeine Regeln."],
+ "horizontal.description":["Библиотека, плейлисты, офлайн и рекомендации — всё рядом.","Library, playlists, offline playback and recommendations — all within reach.","Bibliothek, Playlists, Offline-Wiedergabe und Empfehlungen — alles griffbereit."],
+ "horizontal.library":["Библиотека","Library","Bibliothek"],
+ "horizontal.playlists":["Плейлисты","Playlists","Playlists"],
+ "horizontal.offline":["Offline","Offline","Offline"],
+ "horizontal.wave":["Волна","Wave","Welle"],
+ "offline.short":["Загруженные треки играют без интернета.","Downloaded tracks play without internet.","Heruntergeladene Titel laufen ohne Internet."],
+ "offline.kicker":["Offline","Offline","Offline"],
+ "offline.title":["Скачал — значит слушаешь.","Listen offline.","Auch offline hören."],
+ "offline.description":["Отдельный менеджер загрузок: активная очередь, прогресс и отмена. Скачанные треки доступны офлайн; удаление копии не стирает избранное или плейлисты.","A dedicated download manager with active transfers, progress and cancellation. Downloaded tracks play offline; removing a copy keeps favorites and playlists.","Ein eigener Download-Manager mit aktiven Übertragungen, Fortschritt und Abbruch. Heruntergeladene Titel sind offline verfügbar; das Löschen einer Kopie erhält Favoriten und Playlists."],
+ "offline.downloaded":["Скачано","Downloaded","Heruntergeladen"],
+ "offline.available":["Офлайн","Available offline","Offline verfügbar"],
+ "playlists.kicker":["Плейлисты","Playlists","Playlists"],
+ "playlists.title":["Не только избранное.","More than favorites.","Mehr als nur Favoriten."],
+ "playlists.description":["Создавай собственные плейлисты и собирай музыку так, как тебе удобно.","Create your own playlists and organize music exactly the way you want.","Erstelle eigene Playlists und organisiere deine Musik genau so, wie du möchtest."],
+ "playlist.create.kicker":["Your library","Your library","Deine Bibliothek"],
+ "playlist.create.title":["Собирай свои подборки.","Build your own collections.","Erstelle deine eigenen Sammlungen."],
+ "playlist.create.text":["Любимые треки, музыка для дороги, отдельные альбомы или любой другой набор песен.","Favorite tracks, road trips, albums or any collection of songs you want.","Lieblingstitel, Musik für unterwegs, Alben oder jede andere Sammlung."],
+ "playlist.import.kicker":["Import","Import","Import"],
+ "playlist.import.title":["Импортируй списки.","Import your lists.","Importiere deine Listen."],
+ "playlist.import.text":["Импортируй список «Название — Автор» и сохраняй подборки. Экспортируй любимые треки в текст; повторяющиеся локальные вхождения сохраняются.","Import a “Title — Artist” list and save your collections. Export favorite tracks to text; intentional local duplicates are preserved.","Importiere eine Liste „Titel — Künstler“ und speichere Sammlungen. Exportiere Lieblingstitel als Text; gewollte lokale Duplikate bleiben erhalten."],
+ "download.kicker":["Get Chitera","Get Chitera","Get Chitera"],
+ "download.title":["Готов слушать?","Ready to listen?","Bereit zum Zuhören?"],
+ "download.description":["Chitera 2.0 — бесплатно, без подписок. Поддержка проекта добровольная.","Chitera 2.0 is free and subscription-free. Supporting the project is optional.","Chitera 2.0 ist kostenlos und ohne Abos. Unterstützung ist freiwillig."],
+ "download.telegram":["Telegram-канал","Telegram channel","Telegram-Kanal"],
+ "download.support":["Поддержать проект","Support the project","Projekt unterstützen"],
+ "footer.creator":["Создатель: Lynx","Creator: Lynx","Erstellt von: Lynx"],
+ "footer":["Музыкальный клиент • 2026","Music client • 2026","Musikclient • 2026"],
+ "screen.desktop":["Плеер на Windows","Windows player","Windows-Player"],
+ "download.status":["Прямые ссылки на установочные файлы последнего релиза GitHub. Файлы становятся доступны после публикации соответствующего релиза.","Direct download links for the latest GitHub release. Files become available when the corresponding release is published.","Direkte Downloadlinks für die neueste GitHub-Veröffentlichung. Dateien sind nach Veröffentlichung der entsprechenden Version verfügbar."],
+ "download.windows":["Установщик x64","x64 installer","x64-Installer"],
+ "download.android":["APK для ARM и универсальная версия","ARM APKs and Universal","ARM-APKs und Universal"],
+ "download.linux":["Экспериментально · glibc 2.39+","Experimental · glibc 2.39+","Experimentell · glibc 2.39+"],
+ "download.migration":["Переход с Kotlin-версии 1.x: перед удалением старого приложения экспортируй избранное и плейлисты. Автоматического переноса старых данных нет.","Upgrading from Kotlin 1.x: export favorites and playlists before uninstalling the old app. Old data is not transferred automatically.","Wechsel von Kotlin 1.x: Exportiere Favoriten und Playlists vor dem Deinstallieren der alten App. Alte Daten werden nicht automatisch übertragen."],
+ "footer.solar":["Выбраны линейные иконки; размеры и цвета адаптированы к сайту.","Selected linear icons; sizes and colors adapted for the site.","Ausgewählte lineare Icons; Größe und Farbe für die Website angepasst."],
+ "footer.onest":["Шрифт Onest — The Onest Project Authors,","Onest font — The Onest Project Authors,","Schrift Onest — The Onest Project Authors,"],
+ "download.legacy":["Прежняя версия Android (1.6)","Previous Android version (1.6)","Vorherige Android-Version (1.6)"],
+ "image.hero":["Полноэкранный плеер Chitera на Android","Chitera full player on Android","Chitera-Vollbildplayer auf Android"],
+ "image.library":["Библиотека Chitera на Android","Chitera library on Android","Chitera-Bibliothek auf Android"],
+ "image.offline":["Библиотека Chitera со скачанными треками","Chitera library with downloaded tracks","Chitera-Bibliothek mit heruntergeladenen Titeln"],
+ "image.desktop":["Плеер Chitera на Windows","Chitera player on Windows","Chitera-Player auf Windows"],
+ "screen.lyrics":["Синхронный текст","Synced lyrics","Synchronisierte Songtexte"],
+ "image.lyrics":["Синхронный текст в плеере Chitera","Synchronized lyrics in Chitera","Synchronisierte Songtexte in Chitera"],
+ "download.direct":["Скачать","Download","Download"]
+};
+let lang='ru';
+try{const s=localStorage.getItem('chitera-language'); if(L.includes(s)) lang=s;}catch(e){}
+function apply(){
+  const i=L.indexOf(lang);
+  document.documentElement.lang=lang;
+  document.title=['Chitera 2.0 — музыкальный плеер для Android, Windows и Linux','Chitera 2.0 — music player for Android, Windows and Linux','Chitera 2.0 — Musikplayer für Android, Windows und Linux'][i];
+  document.querySelectorAll('[data-i18n]').forEach(e=>{const v=T[e.dataset.i18n]; if(v) e.textContent=v[i];});
+  document.querySelectorAll('[data-i18n-alt]').forEach(e=>{const v=T[e.dataset.i18nAlt]; if(v) e.alt=v[i];});
+  document.getElementById('langFlag').textContent=FLAGS[lang];
+  document.getElementById('langCode').textContent=lang.toUpperCase();
+  document.querySelectorAll('#langMenu button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+  try{localStorage.setItem('chitera-language',lang)}catch(e){}
+}
+const lb=document.getElementById('langBtn'), lm=document.getElementById('langMenu');
+lb.onclick=e=>{e.stopPropagation();const o=lm.classList.toggle('open');lb.setAttribute('aria-expanded',o)};
+lm.querySelectorAll('button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;apply();lm.classList.remove('open');lb.setAttribute('aria-expanded',false)});
+document.addEventListener('click',()=>{lm.classList.remove('open');lb.setAttribute('aria-expanded','false')});
+const bg=document.getElementById('burger'), mb=document.getElementById('mobile');
+bg.onclick=()=>{const o=mb.classList.toggle('open');bg.setAttribute('aria-expanded',o);bg.innerHTML='<svg class="ic"><use href="#i-'+(o?'close':'menu')+'"/></svg>'};
+mb.querySelectorAll('a').forEach(a=>a.onclick=()=>{mb.classList.remove('open');bg.setAttribute('aria-expanded','false');bg.innerHTML='<svg class="ic"><use href="#i-menu"/></svg>'});
+
+// scalloped shapes
+function scallop(n,amp){let d='';for(let i=0;i<=240;i++){const a=i/240*Math.PI*2,r=50-amp-.5+amp*Math.cos(n*a);d+=(i?'L':'M')+(r*Math.cos(a)).toFixed(2)+' '+(r*Math.sin(a)).toFixed(2)}return d+'Z'}
+document.querySelectorAll('svg.sc').forEach(s=>{s.setAttribute('viewBox','-50 -50 100 100');s.innerHTML='<path d="'+scallop(+s.dataset.n,+s.dataset.amp)+'"/>'});
+
+// marquee
+const words=['Music','Library','Playlists','Offline','ByeDPI','Discovery','Chitera'];
+const one='<span>'+words.map(w=>w+' <i>✦</i>').join(' ').replace(/<\/i> /g,'</i>')+'</span>';
+document.getElementById('track').innerHTML=one+one;
+
+// screenshots: unavailable image -> descriptive label
+document.querySelectorAll('img[data-n]').forEach(img=>{
+  const fail=()=>{img.parentElement.classList.add('missing');img.style.display='none'};
+  img.addEventListener('error',fail);
+  if(img.complete&&img.naturalWidth===0&&img.getAttribute('src')) fail();
+});
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%4)*60+'ms';io.observe(e)});
+apply();
+</script>
+</body>
+</html>

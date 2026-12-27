@@ -1,0 +1,160 @@
+/* onest-cyrillic-400-normal */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('./onest-cyrillic-400-normal.woff2') format('woff2');
+}
+/* onest-cyrillic-ext-400-normal */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('./onest-cyrillic-ext-400-normal.woff2') format('woff2');
+}
+/* onest-latin-400-normal */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('./onest-latin-400-normal.woff2') format('woff2');
+}
+/* onest-latin-ext-400-normal */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('./onest-latin-ext-400-normal.woff2') format('woff2');
+}
+/* onest-cyrillic-500-normal */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('./onest-cyrillic-500-normal.woff2') format('woff2');
+}
+/* onest-cyrillic-ext-500-normal */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('./onest-cyrillic-ext-500-normal.woff2') format('woff2');
+}
+/* onest-latin-500-normal */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('./onest-latin-500-normal.woff2') format('woff2');
+}
+/* onest-latin-ext-500-normal */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('./onest-latin-ext-500-normal.woff2') format('woff2');
+}
+/* onest-cyrillic-600-normal */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('./onest-cyrillic-600-normal.woff2') format('woff2');
+}
+/* onest-cyrillic-ext-600-normal */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('./onest-cyrillic-ext-600-normal.woff2') format('woff2');
+}
+/* onest-latin-600-normal */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('./onest-latin-600-normal.woff2') format('woff2');
+}
+/* onest-latin-ext-600-normal */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('./onest-latin-ext-600-normal.woff2') format('woff2');
+}
+/* onest-cyrillic-700-normal */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('./onest-cyrillic-700-normal.woff2') format('woff2');
+}
+/* onest-cyrillic-ext-700-normal */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('./onest-cyrillic-ext-700-normal.woff2') format('woff2');
+}
+/* onest-latin-700-normal */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('./onest-latin-700-normal.woff2') format('woff2');
+}
+/* onest-latin-ext-700-normal */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('./onest-latin-ext-700-normal.woff2') format('woff2');
+}
+/* onest-cyrillic-800-normal */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url('./onest-cyrillic-800-normal.woff2') format('woff2');
+}
+/* onest-cyrillic-ext-800-normal */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url('./onest-cyrillic-ext-800-normal.woff2') format('woff2');
+}
+/* onest-latin-800-normal */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url('./onest-latin-800-normal.woff2') format('woff2');
+}
+/* onest-latin-ext-800-normal */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url('./onest-latin-ext-800-normal.woff2') format('woff2');
+}
