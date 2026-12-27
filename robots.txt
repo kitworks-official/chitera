@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://chitera.surge.sh/sitemap.xml
+Sitemap: https://chitera.dpdns.org/sitemap.xml
